@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <title>Atlas — The living planet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Atlas home">
+          <span class="brand-mark"><span></span></span>
+          <span>atlas</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#explore">Explore</a>
+          <a href="#species">Species</a>
+          <a href="#plants">Plants</a>
+          <a href="#mission">Our mission</a>
+          <a href="#data">Live data</a>
+        </nav>
+        <button class="menu-button" aria-label="Open navigation menu">
+          <span></span><span></span>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero" id="explore">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> One planet. Shared home.</p>
+            <h1>Meet the <em>whole</em> Earth.</h1>
+            <p class="intro">
+              An ever-changing blue planet, viewed from a little farther away.
+              Explore our home in all its quiet, cosmic beauty.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#data">Explore the planet <span>↗</span></a>
+              <button class="sound-button" type="button" aria-pressed="false">
+                <span class="sound-icon">◌</span> Ambient mode
+              </button>
+            </div>
+          </div>
+
+          <div class="earth-stage" aria-label="Illustration of planet Earth from space">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="star star-one"></div>
+            <div class="star star-two"></div>
+            <div class="star star-three"></div>
+            <div class="star star-four"></div>
+            <div class="earth-glow"></div>
+            <div class="earth">
+              <svg class="continent-map" viewBox="0 0 560 560" aria-hidden="true">
+                <defs>
+                  <clipPath id="planet-clip"><circle cx="280" cy="280" r="250" /></clipPath>
+                </defs>
+                <g clip-path="url(#planet-clip)">
+                  <path class="land land-north-america" d="M45 143l39-33 24 4 19-24 43 5 12 21 37 18 7 24-25 20-19-5-12 18-27-3-18 23-27-13-21 6-15-18-27-5zM188 183l25-6 24 20-9 29-22 6-18-20z" />
+                  <path class="land land-south-america" d="M222 258l29 6 18 28-8 33-19 28-11 52-18 32-13-18 6-39-11-31 12-30-15-27z" />
+                  <path class="land land-europe" d="M306 137l20-18 27 4 14-14 29 7 12 17-11 15-22-2-17 16-31-4zM358 113l11-19 18 5 5 17-15 10z" />
+                  <path class="land land-africa" d="M330 180l42 8 23 30-5 37-20 27-10 46-25 33-15-19-3-42-19-35 7-37-16-17z" />
+                  <path class="land land-asia" d="M386 150l38-23 45 11 28-15 43 21 26-4 29 27-20 20-27-3-15 23-38-4-19 18-28-11-15-23-34-4zM466 208l25-2 21 16-11 21-25-5z" />
+                  <path class="land land-australia" d="M458 365l31-15 37 9 23 30-19 25-37 7-34-20z" />
+                  <path class="land land-greenland" d="M178 52l35-20 40 5 15 27-22 29-42 4-31-20z" />
+                  <path class="cloud cloud-one" d="M42 300c67-35 92-20 136 4s65 23 97 8 54-9 85 7" />
+                  <path class="cloud cloud-two" d="M280 400c46-25 81-28 124-7s75 20 121 0" />
+                  <path class="cloud cloud-three" d="M95 228c33-20 59-21 92-5" />
+                </g>
+              </svg>
+              <div class="earth-shade"></div>
+              <div class="earth-highlight"></div>
+            </div>
+            <div class="earth-label label-equator"><span></span> Equator</div>
+            <div class="earth-label label-pacific"><span></span> Pacific ocean</div>
+            <div class="scroll-note"><span class="scroll-line"></span> Drag to rotate · Scroll to zoom</div>
+          </div>
+        </section>
+
+        <section class="data-strip" id="data">
+          <div class="data-heading">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Our home, in numbers</p>
+            <h2>A world in motion.</h2>
+          </div>
+          <div class="metrics">
+            <div class="metric"><strong>4.54<span>b</span></strong><small>years old</small></div>
+            <div class="metric"><strong>71<span>%</span></strong><small>covered in water</small></div>
+            <div class="metric"><strong>8.7<span>m</span></strong><small>estimated living species</small></div>
+          </div>
+          <div class="live-status"><span class="pulse"></span> Live from Earth <span class="date" id="live-date">13 Sep 2026</span></div>
+        </section>
+
+        <section class="world-details" aria-labelledby="world-details-title">
+          <div class="details-intro">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Right now, where you are</p>
+            <h2 id="world-details-title">Your window onto Earth.</h2>
+            <p>Time and date are detected from this device. No location data is stored or sent anywhere.</p>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <span class="detail-label">Local time</span>
+              <strong id="local-time">--:--:--</strong>
+              <small id="local-period">Loading</small>
+            </div>
+            <div class="detail-card">
+              <span class="detail-label">Time zone</span>
+              <strong id="time-zone">Detecting...</strong>
+              <small id="time-zone-offset">UTC</small>
+            </div>
+            <div class="detail-card">
+              <span class="detail-label">Universal time</span>
+              <strong id="utc-time">--:--:--</strong>
+              <small>UTC / Coordinated Universal Time</small>
+            </div>
+            <div class="detail-card">
+              <span class="detail-label">Today</span>
+              <strong id="calendar-date">--</strong>
+              <small id="calendar-day">Loading</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="biodiversity-section" aria-labelledby="biodiversity-title">
+          <div class="biodiversity-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Life on Earth</p>
+            <h2 id="biodiversity-title">A living world,<br /><em>mostly unseen.</em></h2>
+            <p>Scientists estimate that around 8.7 million species live on Earth. Most have not yet been formally identified or described.</p>
+          </div>
+          <div class="biodiversity-stats">
+            <div class="biodiversity-stat">
+              <strong>~8.7<span>m</span></strong>
+              <span>estimated species alive</span>
+            </div>
+            <div class="biodiversity-stat">
+              <strong>~2.2<span>m</span></strong>
+              <span>species formally described</span>
+            </div>
+            <div class="biodiversity-stat">
+              <strong>~75<span>%</span></strong>
+              <span>still waiting to be discovered</span>
+            </div>
+          </div>
+          <p class="biodiversity-note">Estimates vary by study and usually refer to eukaryotic species — animals, plants, fungi and protists. Microbial life is not fully counted.</p>
+        </section>
+
+        <section class="species-section" id="species" aria-labelledby="species-title">
+          <div class="species-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> Keepers of the wild</p>
+              <h2 id="species-title">Species at the edge.</h2>
+            </div>
+            <p>Explore a small window into the animals currently facing the greatest risk. Conservation status follows the IUCN Red List categories.</p>
+          </div>
+          <div class="species-toolbar">
+            <label class="species-search">
+              <span>⌕</span>
+              <input id="species-search" type="search" placeholder="Search a species" aria-label="Search endangered species" />
+            </label>
+            <div class="species-filters" role="group" aria-label="Filter by conservation status">
+              <button class="filter-button is-active" type="button" data-filter="all">All</button>
+              <button class="filter-button" type="button" data-filter="Critically Endangered">Critical</button>
+              <button class="filter-button" type="button" data-filter="Endangered">Endangered</button>
+              <button class="filter-button" type="button" data-filter="Vulnerable">Vulnerable</button>
+            </div>
+          </div>
+          <div class="species-grid" id="species-grid"></div>
+          <p class="species-empty" id="species-empty" hidden>No species match that search.</p>
+          <p class="species-note">Population figures are approximate wild estimates and can vary by source or year. This is a curated educational snapshot, not a complete list. Learn more at <a href="https://www.iucnredlist.org/" target="_blank" rel="noreferrer">IUCN Red List ↗</a>.</p>
+        </section>
+
+        <section class="extinct-section" id="extinct" aria-labelledby="extinct-title">
+          <div class="species-heading">
+            <div>
+              <p class="eyebrow extinct-eyebrow"><span class="eyebrow-dot"></span> Echoes of the wild</p>
+              <h2 id="extinct-title">Gone, but not forgotten.</h2>
+            </div>
+            <p>A record of remarkable species lost forever, and a reminder of what conservation works to protect.</p>
+          </div>
+          <div class="species-toolbar">
+            <label class="species-search extinct-search">
+              <span>⌕</span>
+              <input id="extinct-search" type="search" placeholder="Search extinct species" aria-label="Search extinct species" />
+            </label>
+            <span class="extinct-count" id="extinct-count">8 documented stories</span>
+          </div>
+          <div class="species-grid extinct-grid" id="extinct-grid"></div>
+          <p class="species-empty" id="extinct-empty" hidden>No extinct species match that search.</p>
+          <p class="species-note">Extinction dates are approximate where historical records are uncertain. This educational list is not exhaustive. Sources include <a href="https://www.iucnredlist.org/" target="_blank" rel="noreferrer">IUCN Red List ↗</a> and the <a href="https://www.britannica.com/science/extinction-biology" target="_blank" rel="noreferrer">Encyclopaedia Britannica ↗</a>.</p>
+        </section>
+
+        <section class="species-section plant-section" id="plants" aria-labelledby="plants-title">
+          <div class="species-heading">
+            <div>
+              <p class="eyebrow plant-eyebrow"><span class="eyebrow-dot"></span> Forests at risk</p>
+              <h2 id="plants-title">Plants at the edge.</h2>
+            </div>
+            <p>Plants and trees that are threatened today, with images to help us see the living worlds worth protecting.</p>
+          </div>
+          <div class="species-grid" id="plant-grid"></div>
+        </section>
+
+        <section class="extinct-section plant-section" id="lost-plants" aria-labelledby="lost-plants-title">
+          <div class="species-heading">
+            <div>
+              <p class="eyebrow extinct-eyebrow"><span class="eyebrow-dot"></span> Lost forests</p>
+              <h2 id="lost-plants-title">Plants that are gone.</h2>
+            </div>
+            <p>A small visual record of plants and trees that have disappeared, and the habitats we can no longer restore.</p>
+          </div>
+          <div class="species-grid extinct-grid" id="extinct-plant-grid"></div>
+        </section>
+
+        <section class="mission" id="mission">
+          <p class="mission-quote">“The Earth is the only world known so far to harbor life.”</p>
+          <span class="mission-author">— Carl Sagan, Pale Blue Dot</span>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Atlas / A small window onto a big world</span>
+        <span>Made for curious minds <span class="footer-dot">✦</span></span>
+        <span>Created by Mayank</span>
+      </footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

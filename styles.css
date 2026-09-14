@@ -1,0 +1,119 @@
+:root {
+  --ink: #f2f1e9;
+  --muted: #a5b2bb;
+  --line: rgba(214, 231, 234, .16);
+  --accent: #c9ef9b;
+  --ocean: #2a7994;
+  --deep: #07111f;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: var(--deep);
+  font-family: "Manrope", sans-serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: .4;
+  background-image: radial-gradient(rgba(255,255,255,.38) .7px, transparent .7px);
+  background-size: 74px 74px;
+  mask-image: linear-gradient(to bottom, #000, transparent 75%);
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+.page-shell { width: min(1360px, calc(100% - 96px)); margin: auto; }
+.topbar { height: 104px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 11px; font-size: 18px; font-weight: 800; letter-spacing: -.05em; }
+.brand-mark { width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 50%; display: grid; place-items: center; transform: rotate(30deg); }
+.brand-mark::after, .brand-mark span { content: ""; display: block; width: 18px; height: 5px; border-top: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); border-radius: 50%; }
+.brand-mark span { position: absolute; transform: rotate(90deg); }
+.nav-links { display: flex; gap: 38px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.nav-links a:hover { color: var(--ink); }
+.menu-button { display: none; background: none; border: 0; }
+.hero { min-height: 650px; display: grid; grid-template-columns: .84fr 1.16fr; align-items: center; }
+.hero-copy { padding-bottom: 46px; position: relative; z-index: 2; }
+.eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent); font: 500 10px "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow-dot, .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 13px var(--accent); }
+h1 { max-width: 540px; margin: 25px 0 23px; font-size: clamp(52px, 6vw, 88px); line-height: .96; letter-spacing: -.08em; font-weight: 700; }
+h1 em { color: var(--accent); font-style: normal; }
+.intro { max-width: 380px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.hero-actions { display: flex; align-items: center; gap: 25px; margin-top: 35px; }
+.primary-button { display: flex; align-items: center; gap: 20px; padding: 14px 18px; color: #152116; background: var(--accent); font-size: 12px; font-weight: 800; border-radius: 2px; transition: transform .2s, background .2s; }
+.primary-button span { font-size: 17px; font-weight: 500; }
+.primary-button:hover { transform: translateY(-3px); background: #e0ffb4; }
+.sound-button { border: 0; padding: 0; color: var(--muted); background: transparent; font-size: 11px; cursor: pointer; }
+.sound-icon { color: var(--accent); margin-right: 7px; font-size: 18px; vertical-align: -2px; }
+.earth-stage { height: 620px; position: relative; display: grid; place-items: center; }
+.earth-glow { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: #2c9ec9; opacity: .14; filter: blur(48px); }
+.earth { width: min(39vw, 535px); aspect-ratio: 1; position: relative; overflow: hidden; border: 1px solid rgba(153, 233, 246, .7); border-radius: 50%; background: #062c49; box-shadow: inset 34px 20px 48px rgba(202, 249, 255, .2), inset -46px -22px 78px #010914, 0 0 0 5px rgba(110, 208, 235, .05), 0 0 55px rgba(77, 211, 226, .36); cursor: grab; touch-action: none; transition: transform .15s ease-out; isolation: isolate; }
+.earth.is-dragging { cursor: grabbing; transition: none; }
+.earth::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 50%; background-image: url("https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg"); background-position: var(--earth-offset, 0%) 50%; background-size: 200% 100%; }
+.earth::after { content: ""; position: absolute; inset: -2%; z-index: 3; border-radius: 50%; background: url("https://threejs.org/examples/textures/planets/earth_clouds_1024.png") 0 50% / 200% 100%; opacity: .42; mix-blend-mode: screen; }
+.continent-map { position: absolute; width: 130%; height: 130%; left: -15%; top: -15%; z-index: 2; opacity: .28; mix-blend-mode: screen; pointer-events: none; }
+.land { fill: #5f8d62; stroke: rgba(190, 221, 143, .45); stroke-width: 2; }
+.cloud { fill: none; stroke: rgba(234, 250, 243, .55); stroke-width: 15; stroke-linecap: round; filter: blur(3px); }
+.earth-shade { position: absolute; inset: 0; z-index: 4; border-radius: 50%; background: radial-gradient(circle at 31% 27%, rgba(255, 255, 255, .2), transparent 23%), linear-gradient(108deg, rgba(255, 255, 255, .1) 0%, transparent 25%, rgba(1, 12, 27, .12) 47%, rgba(1, 8, 19, .82) 83%, rgba(0, 4, 12, .98) 100%); pointer-events: none; }
+.earth-highlight { position: absolute; inset: 0; z-index: 5; border-radius: 50%; box-shadow: inset 22px 15px 32px rgba(198, 252, 255, .26), inset -22px -8px 35px #020b18; pointer-events: none; }
+.orbit { position: absolute; width: 112%; height: 26%; border: 1px solid rgba(191, 225, 213, .34); border-radius: 50%; transform: rotate(-24deg); }
+.orbit-two { width: 105%; height: 56%; transform: rotate(59deg); border-color: rgba(201, 239, 155, .22); }
+.star { position: absolute; width: 3px; height: 3px; background: #d9f5ff; border-radius: 50%; box-shadow: 0 0 10px 2px #c5f7ff; }
+.star-one { top: 14%; right: 9%; }.star-two { top: 67%; left: 5%; width: 2px; height: 2px; }.star-three { top: 24%; left: 8%; }.star-four { bottom: 8%; right: 12%; width: 2px; height: 2px; }
+.earth-label { position: absolute; color: var(--muted); font: 10px "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.earth-label span { display: inline-block; width: 35px; height: 1px; margin-right: 8px; vertical-align: middle; background: var(--muted); }
+.label-equator { top: 47%; right: -3%; }.label-pacific { bottom: 18%; left: 3%; }
+.scroll-note { position: absolute; right: 1%; bottom: 2%; color: var(--muted); font: 10px "DM Mono", monospace; text-transform: uppercase; writing-mode: vertical-rl; display: flex; gap: 10px; align-items: center; }
+.scroll-line { height: 44px; width: 1px; background: var(--accent); }
+.data-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1.25fr 2fr .8fr; align-items: center; padding: 36px 0; gap: 20px; }
+.data-heading .eyebrow { margin: 0 0 8px; }.data-heading h2 { margin: 0; font-size: 23px; letter-spacing: -.05em; }
+.metrics { display: flex; justify-content: space-around; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.metric { padding: 0 30px; }.metric strong { display: block; font-size: 28px; letter-spacing: -.07em; }.metric strong span { color: var(--accent); font-size: 16px; }.metric small { color: var(--muted); font: 10px "DM Mono", monospace; text-transform: uppercase; }
+.live-status { color: var(--muted); font: 10px "DM Mono", monospace; text-transform: uppercase; text-align: right; }.pulse { display: inline-block; margin-right: 8px; }.date { display: block; color: #60717c; margin-top: 12px; }
+.world-details { display: grid; grid-template-columns: .85fr 1.5fr; gap: 70px; padding: 82px 0 28px; }
+.details-intro h2 { margin: 20px 0 12px; font-size: clamp(28px, 3vw, 42px); line-height: 1; letter-spacing: -.07em; }
+.details-intro > p:last-child { max-width: 280px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.detail-card { min-height: 120px; padding: 20px 22px; background: var(--deep); }
+.detail-label, .detail-card small { display: block; color: var(--muted); font: 10px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .07em; }
+.detail-card strong { display: block; margin: 15px 0 7px; color: var(--ink); font-size: 23px; letter-spacing: -.06em; }
+.detail-card small { color: #60717c; font-size: 9px; text-transform: none; letter-spacing: 0; }
+.species-section { padding: 102px 0 28px; }
+.species-heading { display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+.species-heading h2 { margin: 20px 0 0; font-size: clamp(32px, 4vw, 52px); line-height: .95; letter-spacing: -.08em; }
+.species-heading > p { max-width: 330px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.species-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 43px 0 18px; }
+.species-search { display: flex; align-items: center; gap: 9px; width: 220px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--accent); }
+.species-search input { width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font: 11px "DM Mono", monospace; }
+.species-search input::placeholder { color: #677985; }
+.species-filters { display: flex; gap: 7px; }
+.filter-button { padding: 8px 11px; border: 1px solid var(--line); color: var(--muted); background: transparent; font: 10px "DM Mono", monospace; cursor: pointer; }
+.filter-button:hover, .filter-button.is-active { border-color: var(--accent); color: #102016; background: var(--accent); }
+.species-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.species-card { min-height: 340px; padding: 21px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: linear-gradient(145deg, rgba(28, 72, 78, .75), rgba(7, 18, 32, .92)); border: 1px solid var(--line); }
+.species-card::before { content: ""; position: absolute; width: 170px; height: 170px; top: -60px; right: -55px; border-radius: 50%; background: var(--species-color, #8fbd81); opacity: .22; filter: blur(3px); }
+.species-card::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(3, 10, 18, .98), rgba(3, 10, 18, .2) 67%, rgba(3, 10, 18, .05)); pointer-events: none; }
+.species-image { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; opacity: 1; filter: saturate(1.05) contrast(1.03); }
+.species-icon, .species-card h3, .species-scientific, .species-meta, .species-population, .extinct-age, .extinct-cause { position: relative; z-index: 2; }
+.species-icon { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 0 18px; border: 1px solid rgba(201, 239, 155, .45); border-radius: 50%; color: var(--accent); font-size: 22px; }
+.species-card h3 { margin: 0 0 5px; font-size: 18px; letter-spacing: -.06em; text-shadow: 0 1px 8px rgba(0, 0, 0, .65); }.species-scientific { color: #d1d9d8; font: italic 10px "DM Mono", monospace; }
+.species-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 13px; border-top: 1px solid rgba(214, 231, 234, .28); }.species-status { color: var(--species-color, var(--accent)); font: 9px "DM Mono", monospace; text-transform: uppercase; }.species-location { color: #d1d9d8; font-size: 10px; }
+.species-population { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 14px; color: #b7c3c4; font: 9px "DM Mono", monospace; }.species-population span { text-transform: uppercase; }.species-population strong { color: var(--ink); font-size: 11px; font-weight: 500; text-align: right; }
+.species-empty { padding: 30px 0; color: var(--muted); font-size: 12px; }.species-note { margin: 23px 0 0; color: #60717c; font: 10px "DM Mono", monospace; line-height: 1.7; }.species-note a { color: var(--accent); }
+.extinct-section { padding: 102px 0 28px; border-top: 1px solid var(--line); }.extinct-eyebrow { color: #d59a83; }.extinct-eyebrow .eyebrow-dot { background: #d59a83; box-shadow: 0 0 13px #d59a83; }.extinct-search { color: #d59a83; }.extinct-count { color: #7d6e6e; font: 10px "DM Mono", monospace; text-transform: uppercase; }.extinct-grid .species-card { background: linear-gradient(145deg, rgba(67, 47, 53, .72), rgba(12, 17, 29, .94)); filter: saturate(.72); }.extinct-grid .species-icon { color: #d59a83; border-color: rgba(213, 154, 131, .35); }.extinct-grid .species-status { color: #d59a83; }.extinct-age { margin-top: 14px; color: #d59a83; font: 10px "DM Mono", monospace; text-transform: uppercase; }.extinct-cause { margin-top: 7px; color: #8f7f80; font: 9px "DM Mono", monospace; }.plant-section { border-top: 1px solid var(--line); }.plant-eyebrow { color: #a9d68f; }
+.biodiversity-section { display: grid; grid-template-columns: .9fr 1.1fr; gap: 75px; align-items: center; padding: 105px 0 30px; border-top: 1px solid var(--line); }
+.biodiversity-copy h2 { margin: 20px 0; font-size: clamp(34px, 4vw, 56px); line-height: .94; letter-spacing: -.08em; }.biodiversity-copy h2 em { color: var(--accent); font-style: normal; }.biodiversity-copy > p:last-child { max-width: 340px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.biodiversity-stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }.biodiversity-stat { min-height: 155px; padding: 25px 20px; border-right: 1px solid var(--line); background: rgba(19, 55, 61, .28); }.biodiversity-stat:last-child { border-right: 0; }.biodiversity-stat strong { display: block; color: var(--accent); font-size: clamp(29px, 3vw, 44px); letter-spacing: -.08em; }.biodiversity-stat strong span { font-size: 18px; }.biodiversity-stat > span { display: block; max-width: 100px; margin-top: 13px; color: var(--muted); font: 10px "DM Mono", monospace; line-height: 1.5; text-transform: uppercase; }.biodiversity-note { grid-column: 2; margin: -47px 0 0; color: #60717c; font: 9px "DM Mono", monospace; line-height: 1.7; }
+.mission { padding: 130px 0; text-align: center; }.mission-quote { max-width: 690px; margin: auto; color: #c7d2ce; font-size: clamp(22px, 3vw, 36px); line-height: 1.25; letter-spacing: -.06em; }.mission-author { display: block; margin-top: 20px; color: var(--muted); font: 10px "DM Mono", monospace; text-transform: uppercase; }
+.footer { display: flex; justify-content: space-between; padding: 22px 0 29px; color: #647681; border-top: 1px solid var(--line); font: 10px "DM Mono", monospace; text-transform: uppercase; }.footer-dot { color: var(--accent); margin-left: 7px; }
+@media (max-width: 800px) {
+  .page-shell { width: min(100% - 40px, 600px); }.topbar { height: 78px; position: relative; }.nav-links { display: none; position: absolute; top: 62px; right: 0; z-index: 5; flex-direction: column; gap: 0; min-width: 145px; padding: 8px 0; background: #0b1c2b; border: 1px solid var(--line); }.nav-links.is-open { display: flex; }.nav-links a { padding: 11px 15px; }.menu-button { display: block; width: 32px; padding: 8px 0; cursor: pointer; }.menu-button span { display: block; width: 23px; height: 1px; margin: 5px 0; background: var(--ink); }
+  .hero { display: flex; flex-direction: column; align-items: stretch; padding-top: 45px; }.hero-copy { padding-bottom: 0; }.hero-copy h1 { font-size: clamp(53px, 16vw, 88px); }.earth-stage { height: 540px; margin-top: -4px; overflow: hidden; }.earth { width: min(82vw, 535px); }.earth-label { display: none; }.orbit { width: 115%; }.scroll-note { right: 0; }
+  .data-strip { grid-template-columns: 1fr; gap: 26px; padding: 29px 0; }.metrics { justify-content: space-between; border: 0; }.metric { padding: 0; }.live-status { text-align: left; }.world-details { grid-template-columns: 1fr; gap: 26px; padding: 70px 0 10px; }.detail-card { min-height: 110px; padding: 17px; }.detail-card strong { font-size: 20px; }.biodiversity-section { grid-template-columns: 1fr; gap: 30px; padding-top: 78px; }.biodiversity-stats { grid-template-columns: 1fr; }.biodiversity-stat { min-height: 105px; border-right: 0; border-bottom: 1px solid var(--line); }.biodiversity-stat:last-child { border-bottom: 0; }.biodiversity-stat strong { font-size: 32px; }.biodiversity-stat > span { max-width: none; margin-top: 5px; }.biodiversity-note { grid-column: auto; margin: -10px 0 0; }.species-section, .extinct-section { padding-top: 78px; }.species-heading { display: block; }.species-heading > p { margin-top: 25px; }.species-toolbar { display: block; margin-top: 34px; }.species-search { width: 100%; }.species-filters { flex-wrap: wrap; margin-top: 17px; }.species-grid { grid-template-columns: repeat(2, 1fr); }.species-card { min-height: 300px; padding: 16px; }.species-icon { margin-bottom: 16px; }.species-meta { display: block; }.species-location { display: block; margin-top: 7px; }.extinct-count { display: block; margin-top: 16px; }.mission { padding: 94px 0; }.footer { flex-direction: column; gap: 12px; }
+}
+@media (max-width: 430px) { .species-grid { grid-template-columns: 1fr; } }
