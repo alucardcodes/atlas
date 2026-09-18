@@ -11,6 +11,11 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -22,14 +27,77 @@
         </a>
         <nav class="nav-links" aria-label="Primary navigation">
           <a href="#explore">Explore</a>
+          <a href="#geography">Geography</a>
+          <a href="#records">Records</a>
+          <a href="#compare">Compare</a>
+          <a href="#quiz">Quiz</a>
+          <a href="#live">Live</a>
           <a href="#species">Species</a>
           <a href="#plants">Plants</a>
+          <a href="#reviews">Reviews</a>
           <a href="#mission">Our mission</a>
           <a href="#data">Live data</a>
         </nav>
+        <button class="login-trigger" type="button" aria-expanded="false" aria-controls="login-popover">
+          <span>↗</span> Log in
+        </button>
+        <label class="language-control">
+          <span class="sr-only">Language</span>
+          <select id="language-select" aria-label="Select language">
+            <option value="en">EN</option>
+            <optgroup label="Indian languages">
+              <option value="hi">हिन्दी</option>
+              <option value="bn">বাংলা</option>
+              <option value="mr">मराठी</option>
+              <option value="te">తెలుగు</option>
+              <option value="ta">தமிழ்</option>
+              <option value="gu">ગુજરાતી</option>
+              <option value="kn">ಕನ್ನಡ</option>
+              <option value="ml">മലയാളം</option>
+              <option value="pa">ਪੰਜਾਬੀ</option>
+              <option value="or">ଓଡ଼ିଆ</option>
+              <option value="as">অসমীয়া</option>
+              <option value="ur">اردو</option>
+            </optgroup>
+            <optgroup label="Other languages">
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="pt">Português</option>
+              <option value="ar">العربية</option>
+              <option value="zh">中文</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+              <option value="ru">Русский</option>
+            </optgroup>
+          </select>
+        </label>
         <button class="menu-button" aria-label="Open navigation menu">
           <span></span><span></span>
         </button>
+        <div class="login-popover" id="login-popover" hidden>
+          <div class="login-popover-heading">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Welcome back</span>
+            <strong>Log in to <em>Atlas.</em></strong>
+          </div>
+          <div class="social-login-list">
+            <button class="social-login" type="button" data-provider="Google"><span>G</span> Google</button>
+            <button class="social-login" type="button" data-provider="Apple"><span></span> Apple</button>
+            <button class="social-login" type="button" data-provider="Email"><span>@</span> Email</button>
+            <button class="social-login" type="button" data-provider="Phone"><span>☎</span> Phone</button>
+          </div>
+          <div class="login-divider"><span>or continue with</span></div>
+          <label class="login-field">
+            <span class="login-identity-label">Email or phone <small>(required)</small></span>
+            <input class="login-identity" type="text" autocomplete="username" placeholder="name@example.com or +1 234 567 890" />
+          </label>
+          <label class="login-field login-password-field">
+            <span>Password <small>(required)</small></span>
+            <input class="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" />
+          </label>
+          <button class="primary-button login-submit" type="button">Log in <span>↗</span></button>
+          <p class="login-status" aria-live="polite"></p>
+        </div>
       </header>
 
       <main>
@@ -95,6 +163,75 @@
             <div class="metric"><strong>8.7<span>m</span></strong><small>estimated living species</small></div>
           </div>
           <div class="live-status"><span class="pulse"></span> Live from Earth <span class="date" id="live-date">13 Sep 2026</span></div>
+        </section>
+
+        <section class="geography-hub" id="geography" aria-labelledby="geography-title">
+          <div class="section-heading geography-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> The world, mapped</p>
+              <h2 id="geography-title">Go anywhere.<br /><em>Know more.</em></h2>
+            </div>
+            <p>Explore countries, landmarks and world records in one living atlas. Search by place or switch between the sections below.</p>
+          </div>
+          <label class="atlas-search">
+            <span>⌕</span>
+            <input id="atlas-search" type="search" placeholder="Search a country on the map..." aria-label="Search countries on the map" />
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="atlas-search-results" id="atlas-search-results" role="listbox" aria-label="Matching countries" hidden></div>
+          <div class="geo-layout">
+            <div class="map-panel">
+              <div class="map-panel-top"><span>Interactive world map</span><span class="map-live"><i></i> Live explorer</span></div>
+              <div class="atlas-map" id="atlas-map" role="application" aria-label="Interactive world map showing countries to explore"></div>
+              <div class="map-caption"><span>Click a glowing point to inspect a country</span><span>Last updated just now</span></div>
+            </div>
+            <div class="country-card" id="country-card">
+              <div class="country-flag" id="country-flag">🇮🇳</div>
+              <span class="detail-label">Selected country</span>
+              <h3 id="country-name">India</h3>
+              <p id="country-continent">Asia · South Asia</p>
+              <div class="country-facts">
+                <div><span>Capital</span><strong id="country-capital">New Delhi</strong></div>
+                <div><span>Population</span><strong id="country-population">1.43B</strong></div>
+                <div><span>Area</span><strong id="country-area">3.29M km²</strong></div>
+                <div><span>Currency</span><strong id="country-currency">Indian rupee</strong></div>
+              </div>
+              <button class="text-button" id="country-explore" type="button">Explore this country <span>↗</span></button>
+            </div>
+          </div>
+          <div class="geo-cards">
+            <div class="geo-list-panel">
+              <div class="list-heading"><div><span class="eyebrow">Highest mountains</span><h3>Above the clouds</h3></div><span>TOP 10</span></div>
+              <div class="rank-list" id="mountain-list"></div>
+            </div>
+            <div class="geo-list-panel">
+              <div class="list-heading"><div><span class="eyebrow">Longest rivers</span><h3>Follow the flow</h3></div><span>TOP 10</span></div>
+              <div class="rank-list" id="river-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="records-section" id="records" aria-labelledby="records-title">
+          <div class="section-heading">
+            <div><p class="eyebrow"><span class="eyebrow-dot"></span> The big picture</p><h2 id="records-title">World <em>records.</em></h2></div>
+            <p>From the highest summit to the deepest ocean trench, these are the extremes that shape our planet.</p>
+          </div>
+          <div class="record-grid" id="record-grid"></div>
+        </section>
+
+        <section class="compare-section" id="compare" aria-labelledby="compare-title">
+          <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> Side by side</p><h2 id="compare-title">Compare <em>countries.</em></h2></div><p>Pick two countries and see how their scale, people and economies line up.</p></div>
+          <div class="compare-controls">
+            <label class="compare-picker"><span class="detail-label">Country one</span><input id="compare-search-a" type="search" placeholder="Search all countries..." aria-label="Search first country" /><select id="compare-a" aria-label="First country"></select></label>
+            <span class="compare-vs">VS</span>
+            <label class="compare-picker"><span class="detail-label">Country two</span><input id="compare-search-b" type="search" placeholder="Search all countries..." aria-label="Search second country" /><select id="compare-b" aria-label="Second country"></select></label>
+          </div>
+          <div class="compare-table" id="compare-table"></div>
+        </section>
+
+        <section class="quiz-section" id="quiz" aria-labelledby="quiz-title">
+          <div class="quiz-copy"><p class="eyebrow"><span class="eyebrow-dot"></span> Test your compass</p><h2 id="quiz-title">Can you guess <br /><em>it?</em></h2><p>One clue. Four choices. No atlas peeking.</p></div>
+          <div class="quiz-card"><div class="quiz-progress"><span id="quiz-score">0 correct</span></div><p class="quiz-clue" id="quiz-clue"></p><div class="quiz-options" id="quiz-options"></div><p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p><button class="text-button" id="quiz-next" type="button" hidden>Next question <span>→</span></button></div>
         </section>
 
         <section class="world-details" aria-labelledby="world-details-title">
@@ -217,10 +354,42 @@
           <div class="species-grid extinct-grid" id="extinct-plant-grid"></div>
         </section>
 
+        <section class="review-section" id="reviews" aria-labelledby="review-title">
+          <div class="section-heading review-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> Reader reviews</p>
+              <h2 id="review-title">What people <em>say.</em></h2>
+            </div>
+            <p>Curious minds from around the world share what they love about exploring Earth through Atlas.</p>
+          </div>
+          <div class="review-composer">
+            <div class="review-composer-heading">
+              <strong>Write a review</strong>
+              <span>How did Atlas make you feel?</span>
+            </div>
+            <div class="review-reactions" role="group" aria-label="Choose a reaction">
+              <button class="reaction-button" type="button" data-reaction="happy" aria-pressed="false"><span>😊</span> Happy</button>
+              <button class="reaction-button" type="button" data-reaction="sad" aria-pressed="false"><span>😔</span> Sad</button>
+              <button class="reaction-button" type="button" data-reaction="like" aria-pressed="false"><span>👍</span> Like</button>
+              <button class="reaction-button" type="button" data-reaction="dislike" aria-pressed="false"><span>👎</span> Dislike</button>
+            </div>
+            <form class="review-form">
+              <label class="sr-only" for="review-name">Your name</label>
+              <input id="review-name" name="name" type="text" placeholder="Your name" required />
+              <label class="sr-only" for="review-message">Your review</label>
+              <textarea id="review-message" name="message" rows="3" placeholder="Tell us what you think..." required></textarea>
+              <button class="primary-button" type="submit">Post review <span>↗</span></button>
+            </form>
+            <p class="review-status" aria-live="polite"></p>
+          </div>
+          <div class="review-grid" id="review-grid" aria-live="polite"></div>
+        </section>
+
         <section class="mission" id="mission">
           <p class="mission-quote">“The Earth is the only world known so far to harbor life.”</p>
           <span class="mission-author">— Carl Sagan, Pale Blue Dot</span>
         </section>
+
       </main>
 
       <footer class="footer">
@@ -229,6 +398,7 @@
         <span>Created by Mayank</span>
       </footer>
     </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="script.js"></script>
   </body>
 </html>

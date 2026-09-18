@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verify login — Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell login-page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Atlas home">
+        <span class="brand-mark"><span></span></span>
+        <strong>atlas</strong>
+      </a>
+    </header>
+
+    <main class="login-card" aria-labelledby="login-title">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> Secure verification</span>
+      <h1 id="login-title">Verify your <em>login.</em></h1>
+      <p class="login-page-copy">Continue with <strong class="provider-name">your account</strong>. Enter your details and the OTP we sent to finish signing in.</p>
+
+      <form class="verification-form">
+        <label class="login-field">
+          <span>Username <small>(required)</small></span>
+          <input class="username-input" type="text" required autocomplete="username" placeholder="Enter your username" />
+        </label>
+        <label class="login-field">
+          <span class="account-label">Account <small>(required)</small></span>
+          <input class="account-input" type="text" required placeholder="Enter your email or phone" />
+        </label>
+        <label class="login-field">
+          <span>OTP <small>(required)</small></span>
+          <input class="verification-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required placeholder="Enter 6-digit OTP" />
+        </label>
+        <button class="primary-button" type="submit">Verify and log in <span>↗</span></button>
+        <p class="login-status" aria-live="polite"></p>
+      </form>
+      <a class="login-back" href="index.html">← Choose another login method</a>
+    </main>
+  </div>
+  <script src="login-page.js"></script>
+</body>
+</html>
