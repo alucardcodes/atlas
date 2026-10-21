@@ -38,66 +38,16 @@
           <a href="#mission">Our mission</a>
           <a href="#data">Live data</a>
         </nav>
-        <button class="login-trigger" type="button" aria-expanded="false" aria-controls="login-popover">
-          <span>↗</span> Log in
-        </button>
         <label class="language-control">
           <span class="sr-only">Language</span>
           <select id="language-select" aria-label="Select language">
-            <option value="en">EN</option>
-            <optgroup label="Indian languages">
-              <option value="hi">हिन्दी</option>
-              <option value="bn">বাংলা</option>
-              <option value="mr">मराठी</option>
-              <option value="te">తెలుగు</option>
-              <option value="ta">தமிழ்</option>
-              <option value="gu">ગુજરાતી</option>
-              <option value="kn">ಕನ್ನಡ</option>
-              <option value="ml">മലയാളം</option>
-              <option value="pa">ਪੰਜਾਬੀ</option>
-              <option value="or">ଓଡ଼ିଆ</option>
-              <option value="as">অসমীয়া</option>
-              <option value="ur">اردو</option>
-            </optgroup>
-            <optgroup label="Other languages">
-              <option value="es">Español</option>
-              <option value="fr">Français</option>
-              <option value="de">Deutsch</option>
-              <option value="pt">Português</option>
-              <option value="ar">العربية</option>
-              <option value="zh">中文</option>
-              <option value="ja">日本語</option>
-              <option value="ko">한국어</option>
-              <option value="ru">Русский</option>
-            </optgroup>
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
           </select>
         </label>
         <button class="menu-button" aria-label="Open navigation menu">
           <span></span><span></span>
         </button>
-        <div class="login-popover" id="login-popover" hidden>
-          <div class="login-popover-heading">
-            <span class="eyebrow"><span class="eyebrow-dot"></span> Welcome back</span>
-            <strong>Log in to <em>Atlas.</em></strong>
-          </div>
-          <div class="social-login-list">
-            <button class="social-login" type="button" data-provider="Google"><span>G</span> Google</button>
-            <button class="social-login" type="button" data-provider="Apple"><span></span> Apple</button>
-            <button class="social-login" type="button" data-provider="Email"><span>@</span> Email</button>
-            <button class="social-login" type="button" data-provider="Phone"><span>☎</span> Phone</button>
-          </div>
-          <div class="login-divider"><span>or continue with</span></div>
-          <label class="login-field">
-            <span class="login-identity-label">Email or phone <small>(required)</small></span>
-            <input class="login-identity" type="text" autocomplete="username" placeholder="name@example.com or +1 234 567 890" />
-          </label>
-          <label class="login-field login-password-field">
-            <span>Password <small>(required)</small></span>
-            <input class="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" />
-          </label>
-          <button class="primary-button login-submit" type="button">Log in <span>↗</span></button>
-          <p class="login-status" aria-live="polite"></p>
-        </div>
       </header>
 
       <main>
@@ -230,7 +180,7 @@
         </section>
 
         <section class="quiz-section" id="quiz" aria-labelledby="quiz-title">
-          <div class="quiz-copy"><p class="eyebrow"><span class="eyebrow-dot"></span> Test your compass</p><h2 id="quiz-title">Can you guess <br /><em>it?</em></h2><p>One clue. Four choices. No atlas peeking.</p></div>
+          <div class="quiz-copy"><p class="eyebrow"><span class="eyebrow-dot"></span> Test your compass</p><h2 id="quiz-title">Can you guess <br /><em>it?</em></h2><p>Countries, capitals, continents and currencies. Four choices.</p></div>
           <div class="quiz-card"><div class="quiz-progress"><span id="quiz-score">0 correct</span></div><p class="quiz-clue" id="quiz-clue"></p><div class="quiz-options" id="quiz-options"></div><p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p><button class="text-button" id="quiz-next" type="button" hidden>Next question <span>→</span></button></div>
         </section>
 
@@ -353,6 +303,29 @@
           </div>
           <div class="species-grid extinct-grid" id="extinct-plant-grid"></div>
         </section>
+
+        <dialog class="extinction-book" id="extinction-book" aria-labelledby="book-title">
+          <div class="book-cover">
+            <img class="book-image" id="book-image" alt="" />
+            <div class="book-cover-shade"></div>
+            <button class="book-close" type="button" aria-label="Close field book">×</button>
+            <div class="book-cover-copy">
+              <span class="book-kicker">Atlas · Field notes</span>
+              <h2 id="book-title"></h2>
+              <p class="book-scientific" id="book-scientific"></p>
+            </div>
+          </div>
+          <div class="book-pages">
+            <p class="book-label" id="book-label">From the extinct archive</p>
+            <p class="book-story" id="book-story"></p>
+            <ul class="book-details" id="book-details" hidden></ul>
+            <dl class="book-facts">
+              <div><dt id="book-record-label">Record</dt><dd id="book-record"></dd></div>
+              <div><dt id="book-location-label">Last known range</dt><dd id="book-location"></dd></div>
+              <div><dt id="book-cause-label">Recorded cause</dt><dd id="book-cause"></dd></div>
+            </dl>
+          </div>
+        </dialog>
 
         <section class="review-section" id="reviews" aria-labelledby="review-title">
           <div class="section-heading review-heading">
