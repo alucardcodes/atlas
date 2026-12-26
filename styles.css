@@ -138,7 +138,7 @@ h1 em { color: var(--accent); font-style: normal; }
 .review-card p { margin: 18px 0 20px; color: var(--ink); line-height: 1.7; font-size: 15px; }
 .review-card strong { color: var(--muted); font-size: 12px; font-family: "DM Mono", monospace; text-transform: uppercase; }
 .mission { padding: 130px 0; text-align: center; }.mission-quote { max-width: 690px; margin: auto; color: #c7d2ce; font-size: clamp(22px, 3vw, 36px); line-height: 1.25; letter-spacing: -.06em; }.mission-author { display: block; margin-top: 20px; color: var(--muted); font: 10px "DM Mono", monospace; text-transform: uppercase; }
-.footer { display: flex; justify-content: space-between; padding: 22px 0 29px; color: #647681; border-top: 1px solid var(--line); font: 10px "DM Mono", monospace; text-transform: uppercase; }.footer-dot { color: var(--accent); margin-left: 7px; }
+.footer { display: flex; justify-content: space-between; padding: 22px 0 29px; color: #647681; border-top: 1px solid var(--line); font: 10px "DM Mono", monospace; text-transform: uppercase; }.footer-dot { color: var(--accent); margin-left: 7px; }.footer-contact { display: flex; align-items: center; gap: 14px; }.footer-contact a { transition: color .2s; }.footer-contact a:hover, .footer-contact a:focus-visible { color: var(--accent); }
 
 /* Geography explorer */
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 35px; }
